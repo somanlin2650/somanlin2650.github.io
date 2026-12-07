@@ -3,16 +3,19 @@
 <div class="book-list">
 {% for book in site.data.books %}
   {% assign copy = book[include.lang] %}
-  {% assign reader_url = '/books/' | append: book.slug | append: '/' %}
-  {% assign reader_lang = 'zh' %}
-  {% if include.lang == 'en' %}{% assign reader_lang = 'en' %}{% endif %}
+  {% assign reader_href = copy.reader_url %}
+  {% unless reader_href %}
+    {% assign reader_lang = 'zh' %}
+    {% if include.lang == 'en' %}{% assign reader_lang = 'en' %}{% endif %}
+    {% assign reader_href = '/books/' | append: book.slug | append: '/?lang=' | append: reader_lang %}
+  {% endunless %}
   <article>
-    <div class="book-hero">{% capture reader_href %}{{ reader_url }}?lang={{ reader_lang }}{% endcapture %}{% include article-banner.html url=copy.text_url lang=include.lang href=reader_href %}</div>
-    <h2><a href="{{ reader_url | relative_url }}?lang={{ reader_lang }}">{{ copy.title | escape }}</a></h2>
+    <div class="book-hero">{% include article-banner.html url=copy.text_url lang=include.lang href=reader_href %}</div>
+    <h2><a href="{{ reader_href | relative_url }}">{{ copy.title | escape }}</a></h2>
     <p class="book-subtitle">{{ copy.subtitle | escape }}</p>
     <p>{{ copy.description | escape }}</p>
     <p class="book-links">
-      <a href="{{ reader_url | relative_url }}?lang={{ reader_lang }}">{% if include.lang == 'en' %}Start reading →{% else %}開始閱讀 →{% endif %}</a>
+      <a href="{{ reader_href | relative_url }}">{% if include.lang == 'en' %}Start reading →{% else %}開始閱讀 →{% endif %}</a>
       <a href="{{ copy.text_url | relative_url }}">{% if include.lang == 'en' %}Site edition{% else %}站內全文版{% endif %}</a>
     </p>
   </article>

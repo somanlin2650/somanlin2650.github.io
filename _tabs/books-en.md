@@ -1,5 +1,5 @@
 ---
-description: "Read No View Is the Whole by Soman Lin for free: a second-order philosophy of understanding, action, and revision. Complete Chinese and English editions."
+description: "Read The World Need Not Be Understood and No View Is the Whole by Soman Lin for free in complete Chinese and English editions."
 layout: page
 title: Books
 icon: fas fa-book-open

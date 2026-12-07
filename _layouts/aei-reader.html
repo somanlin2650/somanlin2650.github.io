@@ -1,0 +1,78 @@
+{% assign english = false -%}
+{% if page.lang == 'en' %}{% assign english = true %}{% endif -%}
+{% assign lang = 'zh' -%}
+{% if english %}{% assign lang = 'en' %}{% endif -%}
+{% assign book = site.data.books | where: 'slug', 'the-world-need-not-be-understood' | first -%}
+{% assign copy = book[page.lang] -%}
+{% assign partner = book['en'] -%}
+{% if english %}{% assign partner = book['zh-TW'] %}{% endif -%}
+{% assign image = '/assets/img/articles/aei-book-hero.webp' -%}
+<!doctype html>
+<html lang="{% if english %}en{% else %}zh-Hant{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="{{ book.author | escape }}">
+  <meta name="description" content="{{ copy.description | escape }}">
+  <title>{{ copy.title | escape }} — {{ book.author | escape }}</title>
+  <link rel="canonical" href="{{ copy.reader_url | absolute_url }}">
+  <link rel="alternate" hreflang="zh-Hant" href="{{ book['zh-TW'].reader_url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ book['en'].reader_url | absolute_url }}">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="{{ copy.title | escape }}">
+  <meta property="og:description" content="{{ copy.description | escape }}">
+  <meta property="og:url" content="{{ copy.reader_url | absolute_url }}">
+  <meta property="og:image" content="{{ image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ '/assets/css/aei-reader.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/aei-text.css' | relative_url }}">
+  <script src="{{ '/assets/js/aei-reader.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="mobilebar">
+    <button type="button" id="navbutton" aria-controls="rail" aria-expanded="false">{% if english %}Contents{% else %}目錄{% endif %}</button>
+    <a class="language-switch" href="{{ partner.reader_url | relative_url }}" hreflang="{% if english %}zh-Hant{% else %}en{% endif %}" lang="{% if english %}zh-Hant{% else %}en{% endif %}">{% if english %}繁體中文{% else %}English{% endif %}</a>
+    <a href="#top">{% if english %}Cover ↑{% else %}封面 ↑{% endif %}</a>
+  </div>
+  <div id="veil"></div>
+  <div id="shell">
+    <aside id="rail" aria-label="{% if english %}Book navigation{% else %}全書導覽{% endif %}">
+      <a class="books-link" href="{{ page.books_url | relative_url }}">{% if english %}← All books{% else %}← 所有書籍{% endif %}</a>
+      <div class="rail-title"><a href="#top">{{ copy.title | escape }}</a></div>
+      <div class="rail-sub">{{ book.author | escape }}</div>
+      <div class="controls">
+        <button id="theme" type="button" aria-pressed="false">{% if english %}Dark mode{% else %}深色模式{% endif %}</button>
+        <button id="print" type="button">{% if english %}Print / PDF{% else %}列印 / PDF{% endif %}</button>
+      </div>
+      <p class="edition-links">
+        <a class="language-switch" href="{{ partner.reader_url | relative_url }}" hreflang="{% if english %}zh-Hant{% else %}en{% endif %}" lang="{% if english %}zh-Hant{% else %}en{% endif %}">{% if english %}繁體中文{% else %}English{% endif %}</a>
+        <a href="{{ copy.text_url | relative_url }}">{% if english %}Site edition{% else %}站內全文版{% endif %}</a>
+      </p>
+      <nav class="nav" aria-label="{% if english %}Table of contents{% else %}章節目錄{% endif %}">
+      {% for chapter in site.data.aei_navigation[lang] -%}
+        {% assign prefix = chapter.id | slice: 0, 5 -%}
+        <a class="{% if prefix == 'part-' %}partlink{% else %}chapterlink{% endif %}" href="#{{ chapter.id }}">{{ chapter.title | escape }}</a>
+      {% endfor -%}
+      </nav>
+    </aside>
+    <main class="aei-text">
+      <header class="cover" id="top">
+        <div>
+          <p class="overline">Axiomatic Embedded Inquiry · AEI</p>
+          <h1>{{ copy.title | escape }}</h1>
+          <p class="sub">{{ copy.subtitle | escape }}</p>
+          <p class="byline">{{ book.author | escape }}<br><time datetime="2026-12">{% if english %}December 2026{% else %}2026 年 12 月{% endif %}</time></p>
+          <a class="read-start" href="#preface">{% if english %}Start reading ↓{% else %}開始閱讀 ↓{% endif %}</a>
+        </div>
+        <img src="{{ '/assets/img/books/the-world-need-not-be-understood/cover.webp' | relative_url }}" alt="" width="800" height="1200" fetchpriority="high">
+      </header>
+      {{ content }}
+      <footer class="colophon">
+        <strong>{{ copy.title | escape }}</strong> · {{ book.author | escape }}<br>
+        <a href="#top">{% if english %}Back to cover ↑{% else %}回到封面 ↑{% endif %}</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

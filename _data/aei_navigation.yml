@@ -1,0 +1,118 @@
+zh:
+  - id: preface
+    title: "序　世界沒有等待理解"
+  - id: part-1
+    title: "第一部　認知的物理位置"
+  - id: c01
+    title: "第一章　世界內的觀察者"
+  - id: c02
+    title: "第二章　四項公理與探究的目的"
+  - id: c03
+    title: "第三章　認識是結構的還原"
+  - id: c04
+    title: "第四章　理解是自己認定的自洽"
+  - id: part-2
+    title: "第二部　抽象如何從世界內產生"
+  - id: c05
+    title: "第五章　抽象不是世界的第二層物質"
+  - id: c06
+    title: "第六章　共同形式從何而來"
+  - id: c07
+    title: "第七章　為何有限認知能預測未來"
+  - id: part-3
+    title: "第三部　理性與邏輯的形成"
+  - id: c08
+    title: "第八章　邏輯不是世界的命令"
+  - id: c09
+    title: "第九章　理性如何形成"
+  - id: c10
+    title: "第十章　由物理閘形成推理"
+  - id: c11
+    title: "第十一章　從現象辨識生成結構"
+  - id: part-4
+    title: "第四部　認識的邊界"
+  - id: c12
+    title: "第十二章　簡單的規則不保證簡單的答案"
+  - id: c13
+    title: "第十三章　歸納、資訊與不可辨識"
+  - id: c14
+    title: "第十四章　內嵌者不能成為全域裁判"
+  - id: c15
+    title: "第十五章　量子世界與直覺的權限"
+  - id: part-5
+    title: "第五部　哲學作為修正自身的探究"
+  - id: c16
+    title: "第十六章　從真理的佔有轉向有效探究"
+  - id: c17
+    title: "第十七章　人工認知與人類的同一標準"
+  - id: c18
+    title: "第十八章　從概念到制度"
+  - id: c19
+    title: "第十九章　哲學如何反過來檢驗自己"
+  - id: c20
+    title: "第二十章　統一的範圍與尚未封閉之處"
+  - id: epilogue
+    title: "終章　世界不需要被理解"
+  - id: appendix
+    title: "附錄一　構造世界：可重現計算"
+  - id: notes
+    title: "附錄二　命題、假說與研究邊界"
+en:
+  - id: preface
+    title: "Preface — The World Did Not Wait to Be Understood"
+  - id: part-1
+    title: "Part I · The Physical Position of Cognition"
+  - id: c01
+    title: "Chapter 1 · The Observer Within the World"
+  - id: c02
+    title: "Chapter 2 · Four Axioms and the Aim of Inquiry"
+  - id: c03
+    title: "Chapter 3 · Knowledge as Structural Reconstruction"
+  - id: c04
+    title: "Chapter 4 · Understanding as Self-Assessed Coherence"
+  - id: part-2
+    title: "Part II · How Abstraction Arises Within the World"
+  - id: c05
+    title: "Chapter 5 · Abstraction Is No Second Layer of Matter"
+  - id: c06
+    title: "Chapter 6 · Where Shared Forms Come From"
+  - id: c07
+    title: "Chapter 7 · How Finite Cognition Can Predict the Future"
+  - id: part-3
+    title: "Part III · The Formation of Rationality and Logic"
+  - id: c08
+    title: "Chapter 8 · Logic Is No Command to the World"
+  - id: c09
+    title: "Chapter 9 · How Rationality Forms"
+  - id: c10
+    title: "Chapter 10 · Inference from Physical Gates"
+  - id: c11
+    title: "Chapter 11 · Identifying Generative Structure from Phenomena"
+  - id: part-4
+    title: "Part IV · The Limits of Knowledge"
+  - id: c12
+    title: "Chapter 12 · Simple Rules Do Not Guarantee Simple Answers"
+  - id: c13
+    title: "Chapter 13 · Induction, Information, and Nonidentifiability"
+  - id: c14
+    title: "Chapter 14 · An Embedded Knower Cannot Be a Global Arbiter"
+  - id: c15
+    title: "Chapter 15 · The Quantum World and the Authority of Intuition"
+  - id: part-5
+    title: "Part V · Philosophy as Self-Revising Inquiry"
+  - id: c16
+    title: "Chapter 16 · From Possessing Truth to Effective Inquiry"
+  - id: c17
+    title: "Chapter 17 · One Standard for Artificial and Human Cognition"
+  - id: c18
+    title: "Chapter 18 · From Concepts to Institutions"
+  - id: c19
+    title: "Chapter 19 · How Philosophy Can Test Itself"
+  - id: c20
+    title: "Chapter 20 · The Scope of the Unification and What Remains Open"
+  - id: epilogue
+    title: "Epilogue — The World Need Not Be Understood"
+  - id: appendix
+    title: "Appendix I · Constructed Worlds and Reproducible Computations"
+  - id: notes
+    title: "Appendix II · Propositions, Hypotheses, and Research Boundaries"

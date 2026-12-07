@@ -12,6 +12,7 @@ HEROES = {
     "a-morality-we-can-revise": "morality-hero.webp",
     "when-ai-cannot-see-its-own-hypoxia": "agent-hero.webp",
     "no-view-is-the-whole": "book-hero.webp",
+    "the-world-need-not-be-understood": "aei-book-hero.webp",
 }
 INLINE = {
     "understanding-without-possessing-the-world": ['aei-v5-embedded-inquirers.webp', 'aei-v2-query-partitions.webp', 'aei-rule110.webp', 'aei-v4-release-status.webp', 'aei-v4-evidence-tasks.webp'],
@@ -19,6 +20,7 @@ INLINE = {
     "a-morality-we-can-revise": ["morality-litter-context.webp"],
     "when-ai-cannot-see-its-own-hypoxia": ["agent-independent-observer.webp"],
     "no-view-is-the-whole": ["book-apollo-lander.webp", "book-apollo-control.webp"],
+    "the-world-need-not-be-understood": [],
     "you-dont-have-to-rediscover-the-world": [],
 }
 
@@ -78,9 +80,9 @@ for prefix, cjk in (("", True), ("/en", False)):
         slug = re.search(r'<h3><a href="[^"]*/posts/([^/"]+)/"', card).group(1)
         assert article_images(card) == [HEROES[slug]], (prefix, "home essay", slug)
     book = re.search(r'<section class="home-book".*?</section>', home, re.S).group(0)
-    assert article_images(book) == [HEROES["no-view-is-the-whole"]], (prefix, "home book")
+    assert article_images(book) == [HEROES["the-world-need-not-be-understood"]], (prefix, "home book")
     books = (root / prefix.lstrip("/") / "books" / "index.html").read_text(encoding="utf-8")
-    assert article_images(books) == [HEROES["no-view-is-the-whole"]], (prefix, "books list")
+    assert article_images(books) == [HEROES["the-world-need-not-be-understood"], HEROES["no-view-is-the-whole"]], (prefix, "books list")
     for slug in HEROES:
         page = (root / prefix.lstrip("/") / "posts" / slug / "index.html").read_text(encoding="utf-8")
         related = re.search(r'<aside id="related-posts".*?</aside>', page, re.S)

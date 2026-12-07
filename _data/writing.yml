@@ -199,3 +199,23 @@
     description: "A second-order philosophy of understanding, action, and revision. Preservation, composition, and return: how understanding forms, connects, and revises itself. Sixteen chapters, seventeen images plus two supplementary historical photographs, and eighty-two source notes."
     categories: [Book]
     tags: [No View Is the Whole, Cognition, Models, Leaky Abstractions, Philosophy of Science]
+
+- date: 2026-12-08
+  image:
+    path: /assets/img/articles/aei-book-hero.webp
+    width: 2172
+    height: 724
+  zh-TW:
+    image_alt: 觀察者立於巨大的光學孔陣之中，一束銅色光穿過孔洞，在遠方牆面照亮局部圖樣。
+    title: "世界不需要被理解：認識、理性與邏輯的物理根源"
+    url: /posts/the-world-need-not-be-understood/
+    description: 公理化內嵌探究論（AEI）從認知者的物理位置出發，探討認識、抽象、理性及邏輯如何形成。全書二十章，附二十五張圖表與兩份附錄。
+    categories: [書籍]
+    tags: [認識論, 認知, 模型, 科學哲學]
+  en:
+    image_alt: An observer stands within a vast array of optical apertures as a beam of copper light illuminates part of a distant wall.
+    title: "The World Need Not Be Understood: The Physical Roots of Knowledge, Rationality, and Logic"
+    url: /en/posts/the-world-need-not-be-understood/
+    description: Axiomatic Embedded Inquiry (AEI) begins with the knower’s physical position to account for knowledge, abstraction, rationality, and logic. Twenty chapters, twenty-five figures, and two appendices.
+    categories: [Book]
+    tags: [Epistemology, Cognition, Models, Philosophy of Science]

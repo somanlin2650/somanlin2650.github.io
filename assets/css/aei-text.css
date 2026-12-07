@@ -1,0 +1,60 @@
+.aei-text .statement,
+.aei-text .equation {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--aei-border);
+  background: var(--aei-panel);
+}
+.aei-text .statement { border-inline-start: 3px solid var(--aei-label); }
+.aei-text .statement.theorem { border-inline-start-color: var(--aei-accent); }
+.aei-text .statement h4 { margin: .35rem 0 .6rem; }
+.aei-text .statement p:last-child { margin-bottom: 0; }
+.aei-text .statement-label,
+.aei-text .figtop {
+  color: var(--aei-label);
+  font: 600 .76rem/1.5 system-ui, sans-serif;
+  letter-spacing: .07em;
+}
+.aei-text .equation {
+  font: 1.12rem/1.55 "Cambria Math", Georgia, serif;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.aei-text figure {
+  margin: 2rem 0;
+  padding: .85rem;
+  border: 1px solid var(--aei-border);
+  border-radius: .35rem;
+  break-inside: avoid;
+}
+.aei-text figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: .7rem auto;
+  background: #f6f7f8;
+  border-radius: .2rem;
+}
+.aei-text .figtop span { margin-inline-start: .5em; }
+.aei-text figcaption,
+.aei-text .refnote {
+  font-size: .92em;
+  color: var(--aei-label);
+}
+.aei-text .refnote { margin: .2rem 0 .8rem; }
+.aei-text pre { max-width: 100%; overflow: auto; }
+.aei-text summary { cursor: pointer; }
+.aei-text table { max-width: 100%; border-collapse: collapse; }
+.aei-text td, .aei-text th {
+  padding: .4em .6em;
+  border: 1px solid var(--aei-border);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.aei-post {
+  --aei-border: var(--main-border-color, #a6a6a6);
+  --aei-panel: var(--main-bg, transparent);
+  --aei-label: var(--text-muted-color, currentColor);
+  --aei-accent: var(--link-color, currentColor);
+}
+.aei-post #notes li { overflow-wrap: anywhere; }

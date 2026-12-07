@@ -15,16 +15,20 @@ const scripts = [...reader.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m
 for (const script of scripts) new vm.Script(script);
 for (const lang of ['zh', 'en']) {
   const attributes = {};
-  vm.runInNewContext(scripts[0], {
-    location: { search: '?lang=' + lang },
+  const context = vm.createContext({
+    URL,
+    location: { href: 'https://example.test' + target + '?lang=' + lang },
     localStorage: { getItem() { throw new Error('Storage blocked'); } },
     navigator: { language: lang === 'zh' ? 'en-US' : 'zh-TW' },
     document: { documentElement: { setAttribute(k, v) { attributes[k] = v; } } }
   });
+  context.window = context;
+  vm.runInContext(read('assets/js/site-language.js'), context);
+  vm.runInContext(scripts[0], context);
   assert.equal(attributes['data-book-lang'], lang);
 }
 
-const apply = scripts[1].match(/function apply\(L\) \{([\s\S]*?)\n  \}/)[0];
+const apply = scripts[1].match(/function apply\(L, manual\) \{([\s\S]*?)\n  \}/)[0];
 for (const lang of ['zh', 'en']) {
   let updated;
   vm.runInNewContext(apply + `\napply('${lang}');`, {
@@ -50,4 +54,24 @@ for (const name of ['_includes/home-content.html', '_posts/2026-08-25-no-view-is
   assert.ok(!read(name).includes('/book/read/'), 'Old reader link: ' + name);
 }
 assert.ok(read('_data/books.yml').includes('slug: no-view-is-the-whole'));
-console.log('PASS: language selection and URL updates, canonical URL, images, and entry links.');
+
+const aeiSlug = 'the-world-need-not-be-understood';
+const aeiSections = [];
+for (const [prefix, lang] of [['', 'zh'], ['en/', 'en']]) {
+  const edition = read('_includes/aei/' + lang + '.html');
+  const sections = [...edition.matchAll(/<section class="(?:chapter|part)" id="([^"]+)"/g)].map(match => match[1]);
+  const ids = new Set([...edition.matchAll(/ id="([^"]+)"/g)].map(match => match[1]));
+  assert.equal(sections.filter(id => /^c\d+$/.test(id)).length, 20);
+  assert.equal([...ids].filter(id => id.startsWith('fig-')).length, 25);
+  assert.equal([...ids].filter(id => id.startsWith('ref-')).length, 34);
+  for (const [, id] of edition.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), 'Missing anchor: ' + id);
+  for (const [, figure] of edition.matchAll(/src="{{ '([^']+)' \| relative_url }}"/g)) {
+    assert.ok(existsSync(path.join(root, figure)), 'Missing asset: ' + figure);
+  }
+  const route = prefix + 'books/' + aeiSlug + '/';
+  assert.ok(read(route + 'index.html').includes('permalink: /' + route));
+  aeiSections.push(sections);
+}
+assert.deepEqual(aeiSections[0], aeiSections[1]);
+new vm.Script(read('assets/js/aei-reader.js'));
+console.log('PASS: bilingual reader routes, language switching, chapter and citation anchors, and figure assets.');

@@ -1,3 +1,17 @@
+- slug: the-world-need-not-be-understood
+  author: Soman Lin
+  zh-TW:
+    title: 世界不需要被理解
+    subtitle: 認識、理性與邏輯的物理根源
+    description: 從公理化內嵌探究論（AEI）出發，探討有限的認知者如何在物理世界內形成認識、抽象與推理，以及如何在失效時修正探究。
+    text_url: /posts/the-world-need-not-be-understood/
+    reader_url: /books/the-world-need-not-be-understood/
+  en:
+    title: The World Need Not Be Understood
+    subtitle: The Physical Roots of Knowledge, Rationality, and Logic
+    description: Axiomatic Embedded Inquiry (AEI) asks how finite knowers form knowledge, abstractions, and inferences within the physical world, and how they revise inquiry when it fails.
+    text_url: /en/posts/the-world-need-not-be-understood/
+    reader_url: /en/books/the-world-need-not-be-understood/
 - slug: no-view-is-the-whole
   author: Soman Lin
   zh-TW:
